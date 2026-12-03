@@ -1,0 +1,18 @@
+{
+  "old": {
+    "draft": {
+      "paragraphs": [{"id":"A","text":"翻到下一页做练习"},{"id":"X","text":"朗读这一句"},{"id":"Z","text":"同桌复述"}],
+      "references": [{"id":"r","source":"A","target":"X"}]
+    },
+    "pages": [{"slot":"1","paragraph_ids":["A"]},{"slot":"2","paragraph_ids":["Z","X"]},{"slot":"3","paragraph_ids":[]}],
+    "print_request": "morning-print"
+  },
+  "new": {
+    "draft": {
+      "paragraphs": [{"id":"A","text":"翻到下一页核对举例"},{"id":"Y","text":"先读新版举例"},{"id":"X","text":"朗读这一句"}],
+      "references": [{"id":"r","source":"A","target":"Y"}]
+    },
+    "pages": [{"slot":"1","paragraph_ids":["A"]},{"slot":"2","paragraph_ids":["X","Y"]},{"slot":"3","paragraph_ids":[]}],
+    "print_request": "evening-print"
+  }
+}

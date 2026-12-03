@@ -1,0 +1,16 @@
+{
+  "proofs": {
+    "old": {
+      "markers": {"1":{"A":1},"2":{"X":1,"Z":2},"3":{}},
+      "references": [{"id":"r","source_id":"A","target_id":"X","source":{"slot":"1","marker":1},"target":{"slot":"2","marker":1}}]
+    },
+    "new": {
+      "markers": {"1":{"A":1},"2":{"Y":1,"X":2},"3":{}},
+      "references": [{"id":"r","source_id":"A","target_id":"Y","source":{"slot":"1","marker":1},"target":{"slot":"2","marker":1}}]
+    }
+  },
+  "reading": {
+    "old": {"target_id":"X","target":{"slot":"2","marker":1},"text":"朗读这一句"},
+    "new": {"target_id":"Y","target":{"slot":"2","marker":1},"text":"先读新版举例"}
+  }
+}
