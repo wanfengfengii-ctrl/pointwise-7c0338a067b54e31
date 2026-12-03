@@ -17,8 +17,11 @@ FIRST_PAGES = [{'slot': '1', 'paragraph_ids': ['A']}, {'slot': '2', 'paragraph_i
 
 
 class Listener:
-    def __init__(self, database, role='all', before_reply=None):
-        self.server = serve_workshop(database, role=role, before_reply=before_reply)
+    def __init__(self, database, role='all', before_reply=None,
+                 lesson_scope=None, lesson_policy=None, policy=None):
+        self.server = serve_workshop(
+            database, role=role, before_reply=before_reply,
+            lesson_scope=lesson_scope, lesson_policy=lesson_policy, policy=policy)
         self.thread = Thread(target=self.server.serve_forever,
                              kwargs={'poll_interval': 0.02}, daemon=True)
         self.thread.start()

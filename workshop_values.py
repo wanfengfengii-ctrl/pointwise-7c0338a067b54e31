@@ -14,6 +14,19 @@ class Conflict(WorkshopError):
     pass
 
 
+class PendingEvidence(WorkshopError):
+    """The request is well formed but the closing basis is not complete yet.
+
+    Mapped to HTTP 202. ``details`` are merged into the JSON error body so a
+    client can tell which evidence is still outstanding.
+    """
+
+    def __init__(self, code: str, **details: object) -> None:
+        super().__init__(code)
+        self.code = code
+        self.details = details
+
+
 def require_id(value: object, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise InvalidInput(f'invalid_{field}')

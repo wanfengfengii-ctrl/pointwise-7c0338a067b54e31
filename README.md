@@ -16,6 +16,8 @@ python3 -B -m tests.test_workshop_day
 
 服务绑定 `127.0.0.1`。`--role press` 建立交稿、排样和签印回查监听，`--role desk` 建立领用和纸册查读监听。默认 `all`。分开监听可共用同一个本机 SQLite 文件。印务监听停下后，发页端可继续使用库中已经签发的印次。重启时初始化补齐表和索引，保留原有业务记录。`GET` 引用入口会保存一次成功查读记录。
 
+讲读勘误流程使用印务库与课堂库两个独立 SQLite 文件，经 HTTP 转交勘误件与结清件；课堂台启动时可用 `--lesson-scope OLD_IMPRESSION_ID REFERENCE_ID` 固定本班范围（重开沿用库内范围），`--lesson-policy retain_old|switch_new` 公布全班口径（默认 `retain_old`，即启用前已备未结的单首次实交仍用旧读法；`switch_new` 表示该类旧待单启用后首次实交改用新版）。完整契约见 `CORRECTIONS.md`，端到端样例见 `examples/correction_day.py --full`。
+
 ## 工作流程
 
 1. 讲师提交按授课次序排列的段落和跨段指引。每次提交形成独立固定稿次。沿用段落 ID 表示同一教学段落的身份。
